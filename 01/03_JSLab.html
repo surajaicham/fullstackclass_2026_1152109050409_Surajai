@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Page</title>
+    <style>
+        .history-entryP {
+            background-color: green;
+        }
+
+        .history-entryN {
+            background-color: red;
+        }
+    </style>
+    <script src="04_JSLab.js"></script>
+    <script type="text/javascript">
+        // var a = 10;
+        // const b = 20;
+        // let c = 30;
+
+        //Reassign example
+        // a = 20;
+        //XXX Constant can't be reassigned
+        // b = 30;
+
+        //this will cause an error because c is block scoped
+        // if(true) {
+        //     let c = 40;
+        //     console.log("Inside block: " + c); // 40
+        // }
+        // alert("Outside block: " + c); 
+
+        //Variable value check outside block scope example
+        // if(true) {
+        //     var a = 40;
+        //     console.log("Inside block: " + a); // 40
+        // }
+        // alert("Outside block: " + a); 
+
+        //Data types example
+        let num = 10; // Number
+        let str = "Hello"; // String
+        let isTrue = true; // Boolean
+        let obj = { name: "John", age: 30 }; // Object
+        let arr = [1, 2, 3]; // Array
+
+        // alert(obj.name);
+        // alert(obj["name"]);
+        // alert(arr[0]);
+
+        // //Operators example
+        // let x = 10;
+        // let y = 5;
+        // alert(x + y); // + - * /
+
+        // //Conditional statements example
+        // if (x > y) {
+        //     alert("x is greater than y");
+        // } else {
+        //     alert("x is not greater than y");
+        // }
+        //document.getElementById("operand1").value ==> "10"
+        function performOperation() {
+            const operand1 = parseFloat(document.getElementById("operand1").value);
+            const operand2 = parseFloat(document.getElementById("operand2").value);
+            const operation = document.getElementById("operation").value;
+            let result;
+
+            switch (operation) {
+                case "add":
+                    result = operand1 + operand2;
+                    break;
+                case "subtract":
+                    result = operand1 - operand2;
+                    break;
+                case "multiply":
+                    result = operand1 * operand2;
+                    break;
+                case "divide":
+                    if (operand2 !== 0) {
+                        result = operand1 / operand2;
+                    } else {
+                        alert("Cannot divide by zero");
+                        return;
+                    }
+                    break;
+                default:
+                    alert("Invalid operation");
+                    return;
+            }
+
+            document.getElementById("result").value = result;
+            document.getElementById("calculateHistory").innerHTML +=
+                "<p>" + operand1 + " " + operation + " " + operand2 + " = " + result + "</p>";
+
+            var historyDiv = document.getElementById("calculateHistory");
+            if (result > 0) {
+                if (historyDiv.classList.contains("history-entryN")) {
+                    historyDiv.classList.remove("history-entryN");
+                }
+                historyDiv.classList.add("history-entryP");
+            } else {
+                if (historyDiv.classList.contains("history-entryP")) {
+                    historyDiv.classList.remove("history-entryP");    
+                }
+                historyDiv.classList.add("history-entryN");
+            }
+        }
+
+        function echoMessage() {
+            let message = document.getElementById("message").value;
+            let numberOfEchoes 
+                = parseInt(document.getElementById("numberOfEchoes").value);
+
+            // for (let i = 0; i < numberOfEchoes; i++) {
+            //     alert(i + ": " + message);
+            // }
+            while (numberOfEchoes > 0) {
+                alert(numberOfEchoes + ": " + message);
+                numberOfEchoes--;
+            }
+        }
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("operand1").addEventListener("change", performOperation);
+            document.getElementById("operand2").addEventListener("change", performOperation);
+            document.getElementById("operation").addEventListener("change", performOperation);
+        });
+    </script>
+
+
+</head>
+
+<body>
+    <input type="number" id="operand1" placeholder="Enter first number">
+    &nbsp;
+    <select id="operation">
+        <option value="add">+</option>
+        <option value="subtract">-</option>
+        <option value="multiply">*</option>
+        <option value="divide">/</option>
+    </select>
+    &nbsp;
+    <input type="number" id="operand2" onchange="performOperation()"
+            placeholder="Enter second number">
+    <button onclick="performOperation()">Calculate</button>
+    <br /><br />
+    <input type="text" id="result" placeholder="Result will be shown here" readonly />
+    <div id="calculateHistory" style="margin-top: 20px;">
+        <h3>Calculation History</h3>
+        <br />
+    </div>
+
+    <div>
+        <input type="text" id="message" placeholder="Enter message">
+        &nbsp;
+        <input type="number" id="numberOfEchoes" placeholder="Enter number of echoes">
+        &nbsp;
+        <button onclick="echoMessage()">Echo</button>
+    </div>
+</html>
